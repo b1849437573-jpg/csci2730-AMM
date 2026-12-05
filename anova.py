@@ -30,7 +30,7 @@ residual=anova_table.loc["Residual", "sum_sq"]
 result["mean_sq"] = (result["sum_sq"] / result["df"])
 result["partial_eta_squared"] = (result["sum_sq"] /(result["sum_sq"] + residual))
 result=result[["df","sum_sq","mean_sq","F","PR(>F)","partial_eta_squared"]]
-result.rename(columns={"df": "df","sum_sq": "Sum of Squares","mean_sq": "Mean Squares","F": "F-statistic","PR(>F)": "p-value","partial_eta_squared": "Partial Eta Squared"}, inplace=True)
+result = result.rename(columns={"df": "df","sum_sq": "Sum of Squares","mean_sq": "Mean Squares","F": "F-statistic","PR(>F)": "p-value","partial_eta_squared": "Partial Eta Squared"})
 print("\nThree factorial ANOVA")
 print(
     result.to_string(
